@@ -1,0 +1,136 @@
+{
+  "actors": {
+    "public-dns": {
+      "context": "open"
+    },
+    "east-dns": {
+      "context": "east"
+    },
+    "west-dns": {
+      "context": "west"
+    },
+    "public-forward": {
+      "network": "wifi"
+    },
+    "east-forward": {
+      "network": "tun-east"
+    },
+    "west-forward": {
+      "network": "tun-west"
+    }
+  },
+  "namespaces": [
+    {
+      "suffix": "guide.example",
+      "scope": "public"
+    },
+    {
+      "suffix": "ops.guide.example",
+      "scope": "east"
+    },
+    {
+      "suffix": "edge.guide.example",
+      "scope": "west"
+    }
+  ],
+  "apps": {
+    "guide": {
+      "namespaces": [
+        "public"
+      ]
+    },
+    "duty": {
+      "namespaces": [
+        "public",
+        "east"
+      ]
+    },
+    "regional": {
+      "namespaces": [
+        "public",
+        "east",
+        "west"
+      ]
+    }
+  },
+  "contexts": [
+    {
+      "at": 30,
+      "revision": 7,
+      "physical": "wifi",
+      "tunnels": [
+        "east",
+        "west"
+      ]
+    },
+    {
+      "at": 41,
+      "revision": 8,
+      "physical": "cell",
+      "tunnels": [
+        "west"
+      ]
+    },
+    {
+      "at": 52,
+      "revision": 9,
+      "physical": "cell",
+      "tunnels": [
+        "east",
+        "west"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "actor": "east-dns",
+      "name": "status.ops.guide.example",
+      "kind": "CNAME",
+      "value": "svc.edge.guide.example",
+      "ttl": 25
+    },
+    {
+      "actor": "west-dns",
+      "name": "svc.edge.guide.example",
+      "kind": "A",
+      "value": "192.0.2.32",
+      "ttl": 11
+    },
+    {
+      "actor": "public-dns",
+      "name": "show.guide.example",
+      "kind": "A",
+      "value": "192.0.2.32",
+      "ttl": 28
+    },
+    {
+      "actor": "east-dns",
+      "name": "ticket.ops.guide.example",
+      "kind": "A",
+      "value": "192.0.2.32",
+      "ttl": 16
+    }
+  ],
+  "lookupForms": [
+    {
+      "at": 36,
+      "app": "duty",
+      "name": "status.ops.guide.example"
+    },
+    {
+      "at": 36,
+      "app": "regional",
+      "name": "status.ops.guide.example"
+    },
+    {
+      "at": 39,
+      "app": "duty",
+      "name": "ticket.ops.guide.example"
+    },
+    {
+      "at": 45,
+      "app": "guide",
+      "name": "show.guide.example"
+    }
+  ]
+}
