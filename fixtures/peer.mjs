@@ -110,6 +110,14 @@ export async function startPeers(initial = lab.actors) {
     nextReply(id, reply) {
       actor(id).replies.push(structuredClone(reply));
     },
+    // 取出并清空尚未被消费的预排应答。用于调用方在 409（对端未收件）
+    // 之后丢弃本次预排，避免滞留应答污染后续请求。
+    drainReplies(id) {
+      const current = actor(id);
+      const queued = structuredClone(current.replies);
+      current.replies = [];
+      return queued;
+    },
     received(id) {
       return structuredClone(actor(id).messages);
     },
